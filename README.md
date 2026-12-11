@@ -103,3 +103,16 @@ The project structure can be explored through the repository file list. Source f
 3. Open the project folder.
 4. Review the available project files.
 5. Follow the run instructions supported by the project configuration.
+
+   ## Testing Guide
+
+Testing helps verify the game experience.
+
+The following areas can be checked:
+
+- Game loading.
+- Visual rendering.
+- Player interactions.
+- Timing-based behavior.
+- Physics puzzle interactions.
+- Puzzle completion.
