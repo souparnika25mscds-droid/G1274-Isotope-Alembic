@@ -51,3 +51,9 @@ Players need to observe the timing of interactions and make decisions carefully 
 The game is based on interactive puzzle challenges.
 
 Puzzle design focuses on creating situations where players need to observe, plan, and solve problems using timing and physics-based concepts.
+
+## Player Interaction
+
+Player interaction allows users to engage with the puzzle environment.
+
+The available interaction methods and controls can be identified from the game interface and existing implementation.
