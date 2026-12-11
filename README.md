@@ -33,3 +33,9 @@ Players explore the game environment, understand the available interactions, and
 Physics is an important part of the Amber Metronome game concept.
 
 The puzzle environment is designed around movement, interaction, and timing-based problem solving.
+
+## Amber Metronome Theme
+
+The game uses an amber-inspired visual concept combined with a metronome theme.
+
+This concept provides the identity and atmosphere of the puzzle experience.
