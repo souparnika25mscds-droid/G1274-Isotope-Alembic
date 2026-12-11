@@ -45,3 +45,9 @@ This concept provides the identity and atmosphere of the puzzle experience.
 Timing is an important concept in a metronome-inspired puzzle game.
 
 Players need to observe the timing of interactions and make decisions carefully while solving the challenges.
+
+## Puzzle Design
+
+The game is based on interactive puzzle challenges.
+
+Puzzle design focuses on creating situations where players need to observe, plan, and solve problems using timing and physics-based concepts.
