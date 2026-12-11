@@ -39,3 +39,9 @@ The puzzle environment is designed around movement, interaction, and timing-base
 The game uses an amber-inspired visual concept combined with a metronome theme.
 
 This concept provides the identity and atmosphere of the puzzle experience.
+
+## Timing Concept
+
+Timing is an important concept in a metronome-inspired puzzle game.
+
+Players need to observe the timing of interactions and make decisions carefully while solving the challenges.
