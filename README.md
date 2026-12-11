@@ -80,3 +80,12 @@ Refer to the actual in-game instructions and interface to identify the supported
 The game is organized around puzzle challenges.
 
 Each level should be approached by understanding its objectives, observing the environment, and planning suitable interactions.
+
+## Player Guide
+
+1. Open the game.
+2. Read the displayed instructions.
+3. Observe the puzzle environment.
+4. Identify the available controls.
+5. Plan your actions carefully.
+6. Complete the puzzle objective.
