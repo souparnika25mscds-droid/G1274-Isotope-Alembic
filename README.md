@@ -116,3 +116,11 @@ The following areas can be checked:
 - Timing-based behavior.
 - Physics puzzle interactions.
 - Puzzle completion.
+## Project Summary
+
+Amber Metronome is a 2D HTML5 Canvas physics puzzle game.
+
+The project combines a metronome-inspired theme with interactive puzzle concepts, timing, and physics-based problem solving.
+
+This repository contains the project source files and supporting documentation.
+  
