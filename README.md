@@ -21,3 +21,9 @@ Players are encouraged to:
 - Understand the timing patterns.
 - Plan their movements.
 - Complete the given objectives.
+
+## Gameplay Overview
+
+The gameplay focuses on solving interactive physics puzzles.
+
+Players explore the game environment, understand the available interactions, and use timing-based decisions to progress through the challenges.
