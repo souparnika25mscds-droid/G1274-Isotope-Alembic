@@ -89,3 +89,9 @@ Each level should be approached by understanding its objectives, observing the e
 4. Identify the available controls.
 5. Plan your actions carefully.
 6. Complete the puzzle objective.
+
+   ## Project Structure
+
+The repository contains the files required for the Amber Metronome project.
+
+The project structure can be explored through the repository file list. Source files, assets, and supporting resources should be identified from their actual locations.
