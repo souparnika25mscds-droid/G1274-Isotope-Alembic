@@ -68,3 +68,9 @@ The environment supports the game's physics and timing-based puzzle concept.
 HTML5 Canvas is the technology identified for the game's 2D rendering environment.
 
 It provides a drawing area for rendering graphical content in a web browser.
+
+## Controls Documentation
+
+The game controls allow players to interact with the puzzle environment.
+
+Refer to the actual in-game instructions and interface to identify the supported keyboard and mouse controls.
