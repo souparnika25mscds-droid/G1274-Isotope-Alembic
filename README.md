@@ -74,3 +74,9 @@ It provides a drawing area for rendering graphical content in a web browser.
 The game controls allow players to interact with the puzzle environment.
 
 Refer to the actual in-game instructions and interface to identify the supported keyboard and mouse controls.
+
+## Level Information
+
+The game is organized around puzzle challenges.
+
+Each level should be approached by understanding its objectives, observing the environment, and planning suitable interactions.
