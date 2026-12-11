@@ -57,3 +57,8 @@ Puzzle design focuses on creating situations where players need to observe, plan
 Player interaction allows users to engage with the puzzle environment.
 
 The available interaction methods and controls can be identified from the game interface and existing implementation.
+## Game Environment
+
+Amber Metronome provides a 2D game environment for interactive puzzle solving.
+
+The environment supports the game's physics and timing-based puzzle concept.
