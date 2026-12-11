@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#58e3dd" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#a855f7" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#050c14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flaskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#58e3dd"/>
+      <stop offset="50%" stop-color="#b77bff"/>
+      <stop offset="100%" stop-color="#ff4fa3"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#coreGlow)"/>
+  <ellipse cx="60" cy="60" rx="50" ry="26" fill="none" stroke="#58e3dd" stroke-width="2" stroke-opacity="0.7" transform="rotate(-24 60 60)"/>
+  <ellipse cx="60" cy="60" rx="50" ry="26" fill="none" stroke="#b77bff" stroke-width="2" stroke-opacity="0.65" transform="rotate(24 60 60)"/>
+  <path d="M51 24 H69 L66 44 L83 78 Q86 88 74 92 H46 Q34 88 37 78 L54 44 Z" fill="rgba(12, 32, 48, 0.85)" stroke="url(#flaskGrad)" stroke-width="3"/>
+  <path d="M43 74 Q60 68 77 74 L75 84 Q60 88 45 84 Z" fill="#58e3dd" fill-opacity="0.75"/>
+  <circle cx="56" cy="66" r="3" fill="#ff4fa3"/>
+  <circle cx="66" cy="58" r="2.2" fill="#ffba68"/>
+  <circle cx="60" cy="48" r="1.8" fill="#e8ffff"/>
+</svg>

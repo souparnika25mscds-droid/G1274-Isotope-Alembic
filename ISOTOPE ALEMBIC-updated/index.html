@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07121e">
+    <meta name="description" content="Collect vapor, balance the heat, and master five levels in a neon-soaked cyclotron lab.">
+    <title>G1274: Isotope Alembic</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="masthead">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="assets/logo.svg" alt="" width="34" height="34">
+          </div>
+          <div>
+            <p class="eyebrow">G1274 / CYCLOTRON CONTAINMENT DIVISION</p>
+            <h1>Isotope <span>Alembic</span></h1>
+          </div>
+        </div>
+        <div class="lab-status">
+          <span class="status-light"></span>
+          <span id="labStatusText">CONTAINMENT ONLINE</span>
+        </div>
+      </header>
+
+      <section class="instrument-panel" aria-label="Game status">
+        <div class="readout"><span class="readout-label">SCORE</span><strong id="scoreValue">00000</strong></div>
+        <div class="readout"><span class="readout-label">LEVEL</span><strong id="levelValue">01 <small>/ 05</small></strong></div>
+        <div class="readout timer-readout"><span class="readout-label">CYCLE</span><strong id="timerValue">60.0<span>s</span></strong></div>
+        <div class="readout"><span class="readout-label">COMBO</span><strong id="comboValue">× 0</strong></div>
+        <div class="readout"><span class="readout-label">ISOTOPE</span><strong id="isotopeValue">ISO-12</strong></div>
+        <div class="readout elixir-readout">
+          <span class="readout-label">ELIXIR</span>
+          <strong id="elixirValue">0 <small>/ 4</small></strong>
+        </div>
+        <div class="meter-readout">
+          <div class="meter-heading"><span class="readout-label">FLASK TEMP.</span><strong id="heatValue">18%</strong></div>
+          <div id="heatMeterTrack" class="meter-track" role="meter" aria-label="Flask temperature" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18"><span id="heatMeter"></span></div>
+        </div>
+        <div class="meter-readout">
+          <div class="meter-heading"><span class="readout-label">HALF-LIFE</span><strong id="halfLifeValue">--</strong></div>
+          <div id="halfLifeTrack" class="meter-track" role="meter" aria-label="Cargo half-life" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="halfLifeMeter"></span></div>
+        </div>
+        <div class="health-readout">
+          <span class="readout-label">INTEGRITY</span>
+          <div id="healthValue" class="health-pips" aria-label="3 of 3 integrity"></div>
+        </div>
+      </section>
+
+      <section class="playfield-frame" aria-label="Isotope Alembic game">
+        <div class="frame-topline">
+          <span id="sectorLabel">SECTOR 07 / REACTOR BAY</span>
+          <span id="trailWarningBadge" class="warning-badge hidden" aria-live="polite">DECAY TRAIL ALERT</span>
+          <span id="objectiveValue">INITIALIZE SYNTHESIS</span>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="gameCanvas" width="1000" height="620" tabindex="0" aria-label="Game area. Move the collector with WASD, arrow keys, or the mouse. Collect vapor and dock at an alembic chamber to condense with Space or click. Press E to cool the flask.">
+            Your browser does not support HTML Canvas.
+          </canvas>
+
+          <!-- Screen Overlays -->
+          <div id="screenOverlay" class="screen-overlay" role="dialog" aria-modal="false" aria-labelledby="overlayTitle">
+            <!-- MAIN MENU -->
+            <div id="menuScreen" class="overlay-card menu-card">
+              <img src="assets/logo.svg" alt="G1274 Isotope Alembic" class="menu-logo" width="76" height="76">
+              <p class="overlay-kicker">G1274 / FUTURISTIC ALCHEMY ARCADE</p>
+              <h2 id="overlayTitle" class="overlay-title">ISOTOPE <span>ALEMBIC</span></h2>
+              <p class="overlay-subtitle">Capture unstable vapor fractions, balance flask temperature, and distill pure elixirs across five cyclotron chambers.</p>
+              <div class="overlay-actions">
+                <button id="menuPlayBtn" class="button button-primary button-lg" type="button">Play Synthesis <span>▶</span></button>
+                <button id="menuLevelsBtn" class="button button-lg" type="button">Level Select <span>◈</span></button>
+                <button id="menuInstructionsBtn" class="button button-lg" type="button">Instructions <span>?</span></button>
+                <button id="menuSettingsBtn" class="button button-lg" type="button">Settings <span>⚙</span></button>
+                <button id="menuSoundBtn" class="button button-lg sound-button" type="button" aria-pressed="true">Sound: On <span>♪</span></button>
+              </div>
+              <p id="bestTotalReadout" class="overlay-footnote">BEST TOTAL SCORE: 00000 · UNLOCKED: 1 / 5</p>
+            </div>
+
+            <!-- LEVEL SELECT -->
+            <div id="levelSelectScreen" class="overlay-card wide-card hidden">
+              <p class="overlay-kicker">CHAMBER DIRECTORY</p>
+              <h2 class="overlay-title">Select Cyclotron Level</h2>
+              <div id="levelGrid" class="level-grid"></div>
+              <div class="overlay-actions row-actions">
+                <button id="levelBackBtn" class="button" type="button">← Back to Menu</button>
+              </div>
+            </div>
+
+            <!-- INSTRUCTIONS -->
+            <div id="instructionsScreen" class="overlay-card wide-card hidden">
+              <p class="overlay-kicker">OPERATOR MANUAL</p>
+              <h2 class="overlay-title">How to Distill Pure Elixirs</h2>
+              <div class="manual-grid">
+                <div class="manual-item">
+                  <h3>1. Capture &amp; Half-Life</h3>
+                  <p>Collect glowing <strong>Pure Vapor</strong> (cyan/violet) before its half-life ring expires. Avoid <strong>Amber Contaminants</strong> (raises heat) and <strong>Decay Hazards</strong> (magenta/red).</p>
+                </div>
+                <div class="manual-item">
+                  <h3>2. Alembic Condensation</h3>
+                  <p>Dock your flask at any active <strong>Alembic Chamber</strong> and press <kbd>Space</kbd> or click to condense. Use <kbd>W</kbd>/<kbd>S</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> while docked to tune pressure.</p>
+                </div>
+                <div class="manual-item">
+                  <h3>3. Flask Temperature</h3>
+                  <p>Processing raises temperature. At <strong>80%</strong> warning triggers; at <strong>100%</strong> overheating damages integrity. Press <kbd>E</kbd> or click <strong>Cool Flask</strong> to vent heat.</p>
+                </div>
+                <div class="manual-item">
+                  <h3>4. Combos &amp; Trails</h3>
+                  <p>Clean pure batches build your <strong>Combo Multiplier</strong> and extend the cycle timer. Watch for moving <strong>Decaying Particle Trails</strong> that block routes.</p>
+                </div>
+              </div>
+              <div class="overlay-actions row-actions">
+                <button id="instructionsBackBtn" class="button button-primary" type="button">← Back</button>
+              </div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div id="settingsScreen" class="overlay-card hidden">
+              <p class="overlay-kicker">LABORATORY CONFIGURATION</p>
+              <h2 class="overlay-title">Settings</h2>
+              <div class="settings-list">
+                <label class="setting-row">
+                  <span>Sound Effects</span>
+                  <button id="settingSfxBtn" class="button sound-button" type="button" aria-pressed="true">Enabled <span>♪</span></button>
+                </label>
+                <label class="setting-row">
+                  <span>Ambient Synth Music</span>
+                  <button id="settingMusicBtn" class="button sound-button" type="button" aria-pressed="true">Enabled <span>♫</span></button>
+                </label>
+                <label class="setting-row">
+                  <span>Mouse Steering</span>
+                  <button id="settingMouseBtn" class="button" type="button" aria-pressed="true">Enabled <span>⌖</span></button>
+                </label>
+                <div class="setting-row">
+                  <span>Reset Saved Progress</span>
+                  <button id="settingResetSaveBtn" class="button button-reset" type="button">Clear Save <span>✕</span></button>
+                </div>
+              </div>
+              <div class="overlay-actions row-actions">
+                <button id="settingsBackBtn" class="button button-primary" type="button">← Back</button>
+              </div>
+            </div>
+
+            <!-- PAUSE MENU -->
+            <div id="pauseScreen" class="overlay-card hidden">
+              <p class="overlay-kicker">CYCLE SUSPENDED</p>
+              <h2 class="overlay-title">Synthesis Paused</h2>
+              <p class="overlay-subtitle">Your flask pressure, cargo, and temperature are safely stabilized.</p>
+              <div class="overlay-actions">
+                <button id="pauseResumeBtn" class="button button-primary button-lg" type="button">Resume <span>▶</span></button>
+                <button id="pauseRestartBtn" class="button button-lg" type="button">Restart Level <span>↻</span></button>
+                <button id="pauseLevelsBtn" class="button button-lg" type="button">Level Select <span>◈</span></button>
+                <button id="pauseMenuBtn" class="button button-lg" type="button">Main Menu <span>⌂</span></button>
+              </div>
+            </div>
+
+            <!-- LEVEL COMPLETE -->
+            <div id="levelCompleteScreen" class="overlay-card hidden">
+              <p class="overlay-kicker">ISOTOPE SEPARATION COMPLETE</p>
+              <h2 id="levelCompleteTitle" class="overlay-title">Chamber Stabilized</h2>
+              <div id="levelCompleteStats" class="stats-grid"></div>
+              <div class="overlay-actions row-actions">
+                <button id="nextLevelBtn" class="button button-primary button-lg" type="button">Next Level <span>→</span></button>
+                <button id="levelCompleteRestartBtn" class="button" type="button">Replay <span>↻</span></button>
+                <button id="levelCompleteMenuBtn" class="button" type="button">Menu <span>⌂</span></button>
+              </div>
+            </div>
+
+            <!-- GAME OVER -->
+            <div id="gameOverScreen" class="overlay-card hidden">
+              <p class="overlay-kicker danger-kicker">CONTAINMENT FAILURE</p>
+              <h2 class="overlay-title">Run Terminated</h2>
+              <p id="gameOverReason" class="overlay-subtitle">Reactor integrity lost.</p>
+              <div id="gameOverStats" class="stats-grid"></div>
+              <div class="overlay-actions row-actions">
+                <button id="gameOverRestartBtn" class="button button-primary button-lg" type="button">Retry Level <span>↻</span></button>
+                <button id="gameOverLevelsBtn" class="button" type="button">Level Select <span>◈</span></button>
+                <button id="gameOverMenuBtn" class="button" type="button">Main Menu <span>⌂</span></button>
+              </div>
+            </div>
+
+            <!-- FINAL VICTORY -->
+            <div id="victoryScreen" class="overlay-card hidden">
+              <img src="assets/elixir.svg" alt="Pure Elixir" class="menu-logo" width="68" height="68">
+              <p class="overlay-kicker victory-kicker">ALL FIVE CHAMBERS MASTERED</p>
+              <h2 class="overlay-title">Pure Elixir Perfected</h2>
+              <p class="overlay-subtitle">You stabilized every cyclotron containment ring and isolated the Master Elixir.</p>
+              <div id="victoryStats" class="stats-grid"></div>
+              <div class="overlay-actions row-actions">
+                <button id="victoryReplayBtn" class="button button-primary button-lg" type="button">Play Again <span>↻</span></button>
+                <button id="victoryLevelsBtn" class="button" type="button">Level Select <span>◈</span></button>
+                <button id="victoryMenuBtn" class="button" type="button">Main Menu <span>⌂</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-deck" aria-label="Game controls">
+        <div class="action-buttons">
+          <button id="startButton" class="button button-primary" type="button">Begin synthesis <span>↗</span></button>
+          <button id="coolButton" class="button button-cool" type="button" disabled>Cool flask <span>❄</span></button>
+          <button id="pauseButton" class="button" type="button" disabled>Pause <span>Ⅱ</span></button>
+          <button id="resumeButton" class="button" type="button" disabled>Resume <span>▶</span></button>
+          <button id="restartButton" class="button button-reset" type="button">Restart <span>↻</span></button>
+          <button id="menuButton" class="button" type="button">Menu <span>⌂</span></button>
+          <button id="soundButton" class="button sound-button" type="button" aria-pressed="true">Sound on <span>♪</span></button>
+        </div>
+        <p id="feedbackValue" class="feedback-line" role="status" aria-live="polite">Select Play or a level to begin isotope distillation.</p>
+        <p class="controls-hint">
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> align &amp; steer
+          <span class="hint-divider">·</span> Mouse to steer
+          <span class="hint-divider">·</span> Dock + <kbd>SPACE</kbd> condense
+          <span class="hint-divider">·</span> <kbd>E</kbd> cool flask
+          <span class="hint-divider">·</span> <kbd>P</kbd>/<kbd>ESC</kbd> pause
+        </p>
+      </section>
+      <footer><span>LAB NOTE 1274-A</span><span>STABILIZE · DISTILL · SURVIVE</span><span>V 2.0 / CYCLOTRON ALCHEMY EDITION</span></footer>
+    </main>
+  </body>
+</html>
