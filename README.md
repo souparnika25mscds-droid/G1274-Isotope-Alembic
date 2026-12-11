@@ -11,3 +11,13 @@ The project focuses on combining physics-based puzzle concepts with amber metron
 Amber Metronome is a 2D physics puzzle game built around timing-based interactions.
 
 The game combines a metronome-inspired concept with a puzzle environment where players need to understand timing and movement to complete challenges.
+
+## Game Objectives
+
+The main objective is to solve the physics-based puzzles using careful timing and strategic decisions.
+
+Players are encouraged to:
+- Observe the puzzle environment.
+- Understand the timing patterns.
+- Plan their movements.
+- Complete the given objectives.
