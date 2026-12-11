@@ -62,3 +62,9 @@ The available interaction methods and controls can be identified from the game i
 Amber Metronome provides a 2D game environment for interactive puzzle solving.
 
 The environment supports the game's physics and timing-based puzzle concept.
+
+## HTML5 Canvas
+
+HTML5 Canvas is the technology identified for the game's 2D rendering environment.
+
+It provides a drawing area for rendering graphical content in a web browser.
