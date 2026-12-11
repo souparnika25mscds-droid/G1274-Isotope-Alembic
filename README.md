@@ -95,3 +95,11 @@ Each level should be approached by understanding its objectives, observing the e
 The repository contains the files required for the Amber Metronome project.
 
 The project structure can be explored through the repository file list. Source files, assets, and supporting resources should be identified from their actual locations.
+
+## Setup Instructions
+
+1. Open the GitHub repository.
+2. Download or clone the project.
+3. Open the project folder.
+4. Review the available project files.
+5. Follow the run instructions supported by the project configuration.
