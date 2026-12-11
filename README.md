@@ -27,3 +27,9 @@ Players are encouraged to:
 The gameplay focuses on solving interactive physics puzzles.
 
 Players explore the game environment, understand the available interactions, and use timing-based decisions to progress through the challenges.
+
+## Physics Puzzle Concept
+
+Physics is an important part of the Amber Metronome game concept.
+
+The puzzle environment is designed around movement, interaction, and timing-based problem solving.
